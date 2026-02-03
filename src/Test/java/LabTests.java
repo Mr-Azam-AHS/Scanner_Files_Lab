@@ -1,9 +1,9 @@
-import static org.junit.Assert.*;
-import org.junit.Test;
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
-import java.util.Scanner;
+// import java.util.Scanner; // Unused import removed
 
 public class LabTests {
 
@@ -26,8 +26,6 @@ public class LabTests {
     }
 
     // Invokes a method (private or public) by name
-    // Useful for 'isPrime' which is commented out in skeleton, or 'getLowest' which
-    // is private
     private Object invokeMethod(Object instance, String methodName, Class<?>[] paramTypes, Object[] args) {
         try {
             Method method = instance.getClass().getDeclaredMethod(methodName, paramTypes);
@@ -41,7 +39,6 @@ public class LabTests {
     }
 
     // Instantiates a class even if the specific constructor is missing in skeleton
-    // Falls back to default constructor + setting fields if necessary
     private Object createInstance(Class<?> clazz, Class<?>[] paramTypes, Object[] args) {
         try {
             Constructor<?> constructor = clazz.getConstructor(paramTypes);
@@ -78,32 +75,22 @@ public class LabTests {
         // Test getLowest() (Private method)
         Object lowest = invokeMethod(avgObj, "getLowest", null, null);
         if (lowest != null) {
-            assertEquals("Average.java: getLowest() failed for input " + input, 10, (int) lowest);
+            // JUnit 5: Message is the LAST argument
+            assertEquals(10, (int) lowest, "Average.java: getLowest() failed for input " + input);
         }
 
         // Test getAverage() (Public method)
-        Average avgInstance = (Average) avgObj; // Cast safe assuming class exists
-        // Note: We access getAverage directly if it compiles, otherwise reflection
-        // But since it's in the skeleton, we can cast or use reflection.
-        // Using reflection to be safe against skeleton changes:
         Object avgVal = invokeMethod(avgObj, "getAverage", null, null);
         if (avgVal != null) {
-            assertEquals("Average.java: getAverage() failed", 25.0, (double) avgVal, TOLERANCE);
+            assertEquals(25.0, (double) avgVal, TOLERANCE, "Average.java: getAverage() failed");
         }
     }
 
     @Test
     public void testBox() {
-        // Box needs to handle String letter and int size
-        // Skeleton is missing constructors, so we test if fields are set correctly
-
         Box box = new Box();
 
-        // Try to verify if we can set data via a constructor or if fields are handled
-        // Since skeleton has no setters/constructors, this test checks if YOU added
-        // them
-        // We will simulate a constructor call via Reflection to set fields
-
+        // Simulate a constructor call via Reflection to set fields
         try {
             Field letField = Box.class.getDeclaredField("let");
             letField.setAccessible(true);
@@ -115,7 +102,7 @@ public class LabTests {
 
             String output = box.toString();
             // Check if toString contains the character
-            assertTrue("Box.java: toString() should contain the character '#'", output.contains("#"));
+            assertTrue(output.contains("#"), "Box.java: toString() should contain the character '#'");
         } catch (Exception e) {
             fail("Box.java fields could not be accessed.");
         }
@@ -127,11 +114,11 @@ public class LabTests {
 
         // Test Even
         obj.setNum(4);
-        assertFalse("OddOrEven.java: 4 should not be odd", obj.isOdd());
+        assertFalse(obj.isOdd(), "OddOrEven.java: 4 should not be odd");
 
         // Test Odd
         obj.setNum(3);
-        assertTrue("OddOrEven.java: 3 should be odd", obj.isOdd());
+        assertTrue(obj.isOdd(), "OddOrEven.java: 3 should be odd");
     }
 
     @Test
@@ -144,17 +131,16 @@ public class LabTests {
         Object result = invokeMethod(p, "isPrime", null, null);
 
         if (result == null) {
-            // Method doesn't exist yet, we pass to avoid build fail,
-            // but print warning or you could fail if strict.
+            // Method doesn't exist yet, passing to avoid build fail, but logging warning
             System.out.println("WARNING: Prime.java :: isPrime() method not found.");
         } else {
-            assertTrue("Prime.java: 7 is prime", (boolean) result);
+            assertTrue((boolean) result, "Prime.java: 7 is prime");
         }
 
         p.setPrime(4);
         result = invokeMethod(p, "isPrime", null, null);
         if (result != null) {
-            assertFalse("Prime.java: 4 is not prime", (boolean) result);
+            assertFalse((boolean) result, "Prime.java: 4 is not prime");
         }
     }
 
@@ -163,11 +149,11 @@ public class LabTests {
         Social s = new Social();
         // Test "1-1-1" -> sum 3
         s.setSocial("1-1-1");
-        assertEquals("Social.java: Sum of 1-1-1 should be 3", 3, s.getSum());
+        assertEquals(3, s.getSum(), "Social.java: Sum of 1-1-1 should be 3");
 
         // Test "10-22-30" -> 1+0 + 2+2 + 3+0 = 8
         s.setSocial("10-22-30");
-        assertEquals("Social.java: Sum of 10-22-30 should be 8", 8, s.getSum());
+        assertEquals(8, s.getSum(), "Social.java: Sum of 10-22-30 should be 8");
     }
 
     @Test
@@ -188,6 +174,6 @@ public class LabTests {
         }
 
         TheLine casted = (TheLine) lineObj;
-        assertEquals("TheLine.java: Largest of 1 5 3 9 2 should be 9", 9, casted.getLargest());
+        assertEquals(9, casted.getLargest(), "TheLine.java: Largest of 1 5 3 9 2 should be 9");
     }
 }
