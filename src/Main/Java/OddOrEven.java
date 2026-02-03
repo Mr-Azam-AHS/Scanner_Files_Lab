@@ -21,6 +21,7 @@ public class OddOrEven {
 		return false;
 	}
 
+
 	public String toString() {
 
 		return number + " is even.\n\n";

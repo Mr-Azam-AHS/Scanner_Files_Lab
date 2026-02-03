@@ -23,12 +23,6 @@ public class Social
 	public int getSum()
 	{
 
-
-
-
-
-
-
 		return 0;
 	}
 

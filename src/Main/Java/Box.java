@@ -15,4 +15,10 @@ public class Box {
 
 		return output + "\n";
 	}
+
+	/*
+	Write the following methods:
+	setWord(String)
+	setSize(int)
+	*/
 }

@@ -23,7 +23,7 @@ public class Average {
 
 		return average;
 	}
-
+	
 	// write a getLine method
 
 	// write a toString method
